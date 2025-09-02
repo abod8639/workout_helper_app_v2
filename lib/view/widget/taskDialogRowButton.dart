@@ -13,7 +13,6 @@ Builder taskDialogRowButton({
 }) {
   return Builder(
     builder: (context) {
-      TimeOfDay selectedTime;
       return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -39,8 +38,8 @@ Builder taskDialogRowButton({
                 },
               );
               if (pickedTime != null) {
+
                 setState(() {
-                  selectedTime = pickedTime;
                   hoursController.text = pickedTime.hour.toString().replaceAll(
                     ":",
                     "",
