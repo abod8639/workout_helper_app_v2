@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
 
 Builder taskDialogRowButton({
-  required StateSetter setState,
+  // required StateSetter setState,
   required TextEditingController hoursController,
   required TextEditingController minutesController,
   required TextEditingController titleController,
@@ -44,7 +44,7 @@ Builder taskDialogRowButton({
               );
               if (pickedTime != null) {
 
-                setState(() {
+                // setState(() {
                   hoursController.text = pickedTime.hour.toString().replaceAll(
                     ":",
                     "",
@@ -55,7 +55,7 @@ Builder taskDialogRowButton({
                       .replaceAll("am", "")
                       .replaceAll("pm", "")
                       .replaceAll("PM", "");
-                });
+                // });
               }
             },
             icon: const Icon(Icons.access_time, color: Colors.blue),

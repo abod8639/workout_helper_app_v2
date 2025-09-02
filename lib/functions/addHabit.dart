@@ -6,7 +6,6 @@ import 'package:workout_helper_app_v2/view/widget/myalartD.dart';
 
 void addHabit(BuildContext context ,TextEditingController habitTextController) {
   final c = Get.find<HabitController>();
-  // c.habitTextController.clear();
   showDialog(
     context: context,
     builder: (context) {

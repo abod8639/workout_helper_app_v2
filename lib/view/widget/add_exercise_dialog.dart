@@ -34,7 +34,7 @@ class _AddExerciseDialogState extends State<AddExerciseDialog> {
       actions: [
         taskDialogRowButton(
           textButton: "Add",
-          setState: setState,
+          // setState: setState,
           titleController: _titleController,
           hoursController: _hoursController,
           minutesController: _minutesController,
