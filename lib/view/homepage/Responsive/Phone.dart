@@ -55,7 +55,8 @@ class _PhoneState extends State<Phone> with SingleTickerProviderStateMixin {
                 slivers: [
                   MyAppBar(),
                   SliverMonthlySummary(),
-                  HabitList(),
+                  ExerciseList(),
+                  // HabitList(),
                 ],
               );
             },

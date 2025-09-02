@@ -17,7 +17,7 @@ class HabitStatsPage extends StatefulWidget {
 }
 
 class _HabitStatsPageState extends State<HabitStatsPage>
-    with SingleTickerProviderStateMixin {
+  with SingleTickerProviderStateMixin {
   final HabitController habitController = Get.put(HabitController());
   late AnimationController _animationController;
 
