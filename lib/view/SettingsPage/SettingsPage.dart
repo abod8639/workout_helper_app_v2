@@ -66,7 +66,7 @@ class _SettingsPageState extends State<SettingsPage>
               S.current.Appearance,
               0,
             ),
-             _buildSettingCard(
+             buildSettingCard(
             title: 'ESP32 IP Address',
             subtitle: 'Enter the IP address of your ESP32 device',
             icon: Icons.router,
@@ -108,7 +108,8 @@ class _SettingsPageState extends State<SettingsPage>
                 onChanged: (value) async {
                   if (value != null) {
                     await controllerlanguage.changeLanguage(value);
-                    restart(); // Restart to apply language change
+                      RestartWidget.restartApp(Get.context!);
+
                   }
                 },
                 textColor: Theme.of(context).colorScheme.onSecondary,
@@ -117,61 +118,13 @@ class _SettingsPageState extends State<SettingsPage>
               ),
             ),
 
-            // buildAnimatedSectionHeader(
-            //   _animationController,
-            //   context,
-            //   S.current.Notifications,
-            //   3,
-            // ),
-
-            // buildAnimatedSettingTile(
-            //   animationController: _animationController,
-            //   context,
-            //   index: 4,
-            //   icon: Icons.notifications,
-            //   title: S.current.DailyReminder,
-            //   subtitle: S.current.SetDailyReminder,
-            //   trailing: Switch(
-            //     value: false, // Connect to actual notification settings
-            //     onChanged: (value) {
-            //       // Implement notification toggle
-            //       showComingSoon(context);
-            //     },
-            //   ),
-            //   onTap: () {},
-            // ),
             buildAnimatedSectionHeader(
               _animationController,
               context,
               'Data',
               5,
             ),
-            buildAnimatedSettingTile(
-              animationController: _animationController,
-              context,
-              index: 6,
-              icon: Icons.backup,
-              title: S.current.BackupData,
-              subtitle: S.current.Exportyourhabitdata,
-              onTap: () async {
-                //                 SupabaseService.uploadHabits(
-                //   habitController.db.todaysHabitList,
-                // "1234"
-                //                   // Get.put(SupabaseService()).client.auth.currentUser!.id,
 
-                //                 );
-                showComingSoon(context);
-              },
-            ),
-            buildAnimatedSettingTile(
-              animationController: _animationController,
-              context,
-              index: 7,
-              icon: Icons.restore,
-              title: S.current.RestoreData,
-              subtitle: S.current.Importpreviouslyexporteddata,
-              onTap: () {},
-            ),
             buildAnimatedSettingTile(
               animationController: _animationController,
               context,
@@ -181,20 +134,6 @@ class _SettingsPageState extends State<SettingsPage>
               subtitle: S.current.Deleteallhabitsandsettings,
               textColor: Colors.red,
               onTap: () async => await clearAppDataAndRestart(context),
-              //  {
-              //   Get.defaultDialog(
-              //     title: 'Clear All Data',
-              //     middleText:
-              //         'Are you sure you want to delete all your habits and settings? This action cannot be undone.',
-              //     textConfirm: 'Delete',
-              //     textCancel: 'Cancel',
-              //     confirmTextColor: Colors.white,
-              //     buttonColor: Colors.red,
-              //     onConfirm: () async {
-              //       // clearAppDataAndRestart(context);
-              //     },
-              //   );
-              // },
             ),
 
             buildAnimatedSectionHeader(
@@ -214,17 +153,7 @@ class _SettingsPageState extends State<SettingsPage>
                 // showComingSoon(context);
               },
             ),
-            // buildAnimatedSettingTile(
-            //   animationController: _animationController,
-            //   context,
-            //   index: 11,
-            //   icon: Icons.star_outline,
-            //   title: 'Rate App',
-            //   subtitle: 'If you enjoy using this app, please rate it',
-            //   onTap: () {
-            //     showComingSoon(context);
-            //   },
-            // ),
+
             const SizedBox(height: 24), // Add space at the bottom
           ],
         ),
@@ -232,7 +161,7 @@ class _SettingsPageState extends State<SettingsPage>
     );
   }
 
-  Widget _buildSettingCard({
+  Widget buildSettingCard({
     required String title,
     required Widget child,
     String? subtitle,
@@ -318,9 +247,6 @@ void showComingSoon(context) {
   );
 }
 
-void restart() {
-  RestartWidget.restartApp(Get.context!);
-}
 
 
 
