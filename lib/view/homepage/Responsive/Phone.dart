@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
+import 'package:workout_helper_app_v2/functions/addHabit.dart';
+import 'package:workout_helper_app_v2/view/homepage/widget/ExerciseList.dart';
 import 'package:workout_helper_app_v2/view/homepage/widget/HabitList.dart';
 import 'package:workout_helper_app_v2/view/homepage/widget/SliverMonthlySummary.dart';
 import 'package:workout_helper_app_v2/view/widget/add_exercise_dialog.dart';
@@ -35,9 +37,10 @@ class _PhoneState extends State<Phone> with SingleTickerProviderStateMixin {
       floatingActionButton: MyfloatingActionButton(
         onPressed: () {
           Get.dialog(AddExerciseDialog());
-          // addHabit(context);
+          // addHabit(context,controller.habitTextController);
         },
       ),
+      
       body: SafeArea(
         child: Obx(() {
           if (controller.isLoading.value) {
@@ -54,10 +57,11 @@ class _PhoneState extends State<Phone> with SingleTickerProviderStateMixin {
                 controller: _scrollController,
                 physics: const BouncingScrollPhysics(),
                 slivers: [
+                  
                   MyAppBar(),
                   SliverMonthlySummary(),
                   ExerciseList(),
-                  // HabitList(),
+                  HabitList(),
                 ],
               );
             },

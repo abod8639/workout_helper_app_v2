@@ -24,13 +24,9 @@ class Habitdb {
     _localDataSource = HabitLocalDataSource(myBox);
   }
 
-
-
   DateTime? getLastSyncTime() {
     return _localDataSource.getLastSyncTime();
   }
-
-
 
   // --- Data Management ---
 
@@ -91,7 +87,7 @@ class Habitdb {
 
   // --- Business Logic ---
 
-  void habitCalculate() {
+  void habitCalculate() { 
     try {
       if (!_dataChanged) {
         debugPrint('📊 Using cached completion count');

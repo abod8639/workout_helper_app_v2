@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
 import 'package:workout_helper_app_v2/controller/exercise_controller.dart';
+import 'package:workout_helper_app_v2/functions/addHabit.dart';
 import 'package:workout_helper_app_v2/generated/l10n.dart';
 import 'package:workout_helper_app_v2/models/TaskTime.dart';
 import 'package:workout_helper_app_v2/view/widget/ExerciseDialog.dart';
@@ -45,20 +46,16 @@ class _AddExerciseDialogState extends State<AddExerciseDialog> {
               final hours = int.tryParse(_hoursController.text) ?? 0;
               final minutes = int.tryParse(_minutesController.text) ?? 0;
               final test = _testController.text;
-
               await exerciseController.addExercise(
                 title: _titleController.text,
                 imageUrl: _imageUrlController.text,
                 time: TaskTime(hour: hours, minute: minutes, test: test),
               );
-              // setState(() {});
-              c.db.dbAddHabit(_titleController.text);
+              addHabit(context,_titleController);
+              // c.db.dbAddHabit(_titleController.text);
               c.update();
-
-              // addHabit(context,_titleController);
               Get.back();
               Get.back();
-              // widget.onSave?.call();
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -73,7 +70,6 @@ class _AddExerciseDialogState extends State<AddExerciseDialog> {
                 ),
               );
             }
-            ////////////////////////////
           },
         ),
       ],

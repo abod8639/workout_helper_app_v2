@@ -62,4 +62,5 @@ class HabitModel {
       createdAt: DateTime.now(),
     );
   }
+
 }
