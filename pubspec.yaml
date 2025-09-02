@@ -40,7 +40,7 @@ flutter:
   # uses-asset-bundle-paths: true
   assets:
     # - .env
-    - assets/image/
+    - assets/icon/
 
   uses-material-design: true
   # example:

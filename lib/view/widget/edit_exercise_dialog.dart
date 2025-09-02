@@ -47,7 +47,7 @@ class _EditExerciseDialogState extends State<EditExerciseDialog> {
       actions: <Widget>[
         taskDialogRowButton(
           textButton: "Save",
-          setState: setState,
+          // setState: setState,
           hoursController: _hoursController,
           minutesController: _minutesController,
           titleController: _titleController,
