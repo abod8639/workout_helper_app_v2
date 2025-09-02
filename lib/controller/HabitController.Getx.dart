@@ -159,7 +159,7 @@ class HabitController extends GetxController {
   @override
   void onClose() {
     _resetCheckTimer?.cancel();
-    habitTextController.dispose();
+    // habitTextController.dispose();
     super.onClose();
   }
 

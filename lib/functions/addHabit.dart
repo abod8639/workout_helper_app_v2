@@ -4,17 +4,17 @@ import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
 import 'package:workout_helper_app_v2/generated/l10n.dart';
 import 'package:workout_helper_app_v2/view/widget/myalartD.dart';
 
-void addHabit(BuildContext context) {
+void addHabit(BuildContext context ,TextEditingController habitTextController) {
   final c = Get.find<HabitController>();
-  c.habitTextController.clear();
+  // c.habitTextController.clear();
   showDialog(
     context: context,
     builder: (context) {
       return Myalartd(
         hintText: S.current.Addnewhabit,
-        controller: c.habitTextController,
+        controller: habitTextController,
         onSave: () {
-          final String habitName = c.habitTextController.text.trim();
+          final String habitName = habitTextController.text.trim();
           if (habitName.isNotEmpty) {
             c.db.dbAddHabit(habitName);
             c.update();

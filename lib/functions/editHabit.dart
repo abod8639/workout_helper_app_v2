@@ -4,7 +4,11 @@ import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
 import 'package:workout_helper_app_v2/generated/l10n.dart';
 import 'package:workout_helper_app_v2/view/widget/myalartD.dart';
 
-void editHabit(int index, BuildContext context) {
+void editHabit(
+  int index,
+  BuildContext context,
+  TextEditingController habitTextController,
+) {
   HabitController c = Get.put(HabitController());
 
   showDialog(
@@ -12,9 +16,9 @@ void editHabit(int index, BuildContext context) {
     builder: (context) {
       return Myalartd(
         hintText: S.current.EditThisHabit,
-        controller: c.habitTextController,
+        controller: habitTextController,
         onSave: () {
-          final String habitName = c.habitTextController.text.trim();
+          final String habitName = habitTextController.text.trim();
           if (habitName.isNotEmpty) {
             c.db.dbEditHabitByIndex(index, habitName);
             c.update();

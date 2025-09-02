@@ -31,7 +31,7 @@ class Tablet extends StatelessWidget {
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
         floatingActionButton: MyfloatingActionButton(
-          onPressed: () => addHabit(context),
+          // onPressed: () => addHabit(context),
         ),
         body: GetBuilder<HabitController>(
           init: controller,

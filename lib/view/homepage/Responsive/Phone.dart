@@ -36,7 +36,7 @@ class _PhoneState extends State<Phone> with SingleTickerProviderStateMixin {
       floatingActionButton: MyfloatingActionButton(
         onPressed: () {
           Get.dialog(AddExerciseDialog());
-          addHabit(context);
+          // addHabit(context);
         },
       ),
       body: SafeArea(

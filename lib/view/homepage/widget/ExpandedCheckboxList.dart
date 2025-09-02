@@ -40,7 +40,7 @@ class CheckboxList extends StatelessWidget {
                 habitCompleted: habits[index][1],
                 onTap: () => toggleHabit(!habits[index][1], index),
                 onDelete: (context) => deleteHabit(index, context),
-                onEdit: (context) => editHabit(index, context),
+                onEdit: (context) => editHabit(index, context, controller.habitTextController),
                 onChanged: (value) => toggleHabit(value, index),
               ),
             ); 

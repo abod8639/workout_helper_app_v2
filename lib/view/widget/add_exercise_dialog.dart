@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:workout_helper_app_v2/controller/exercise_controller.dart';
+import 'package:workout_helper_app_v2/functions/addHabit.dart';
 import 'package:workout_helper_app_v2/generated/l10n.dart';
 import 'package:workout_helper_app_v2/models/TaskTime.dart';
 import 'package:workout_helper_app_v2/view/widget/ExerciseDialog.dart';
@@ -23,8 +24,6 @@ class _AddExerciseDialogState extends State<AddExerciseDialog> {
 
   @override
   Widget build(BuildContext context) {
-
-
     return ExerciseDialog(
       titleController: _titleController,
       imageUrlController: _imageUrlController,
@@ -42,7 +41,6 @@ class _AddExerciseDialogState extends State<AddExerciseDialog> {
           testStringController: _testController,
           imageUrlController: _imageUrlController,
           onPressed: () async {
-
             if (_titleController.text.isNotEmpty) {
               final hours = int.tryParse(_hoursController.text) ?? 0;
               final minutes = int.tryParse(_minutesController.text) ?? 0;
@@ -54,6 +52,8 @@ class _AddExerciseDialogState extends State<AddExerciseDialog> {
                 time: TaskTime(hour: hours, minute: minutes, test: test),
               );
               setState(() {});
+              addHabit(context,_titleController);
+              Get.back();
               Get.back();
               // widget.onSave?.call();
             } else {
@@ -71,7 +71,6 @@ class _AddExerciseDialogState extends State<AddExerciseDialog> {
               );
             }
             ////////////////////////////
-
           },
         ),
       ],
