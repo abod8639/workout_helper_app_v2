@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
 import 'package:workout_helper_app_v2/functions/SendTask.dart';
 import 'package:workout_helper_app_v2/functions/randomImageURL.dart';
 import 'package:workout_helper_app_v2/models/ExerciseModel.dart';
@@ -9,6 +10,7 @@ import 'package:workout_helper_app_v2/models/TaskTime.dart';
 
 class ExerciseController extends GetxController {
   final exerciseBox = Hive.box<ExerciseModel>('exercises');
+  final c = Get.find<HabitController>();
 
   Future<void> addExercise({
    required String title,

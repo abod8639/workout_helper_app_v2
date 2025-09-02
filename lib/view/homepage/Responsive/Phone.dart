@@ -4,6 +4,7 @@ import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
 import 'package:workout_helper_app_v2/functions/addHabit.dart';
 import 'package:workout_helper_app_v2/view/homepage/widget/HabitList.dart';
 import 'package:workout_helper_app_v2/view/homepage/widget/SliverMonthlySummary.dart';
+import 'package:workout_helper_app_v2/view/widget/add_exercise_dialog.dart';
 import 'package:workout_helper_app_v2/view/widget/buildErrorScreen.dart';
 import 'package:workout_helper_app_v2/view/widget/buildLoadingScreen.dart';
 import 'package:workout_helper_app_v2/view/widget/myDrawer.dart';
@@ -33,9 +34,10 @@ class _PhoneState extends State<Phone> with SingleTickerProviderStateMixin {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: MyfloatingActionButton(
-                  //  Get.dialog(AddExerciseDialog());
-
-        onPressed: () => addHabit(context),
+        onPressed: () {
+          Get.dialog(AddExerciseDialog());
+          addHabit(context);
+        },
       ),
       body: SafeArea(
         child: Obx(() {

@@ -44,13 +44,15 @@ class _TaskCardState extends State<TaskCard>
           onTapUp: (_) {
             setState(() => isPressed = false);
             widget.onTap?.call();
-            // Get.showSnackbar(
-            //   GetSnackBar(
-            //     title: "Send",
-            //     message: "Task sent successfully!",
-            //     duration: const Duration(seconds: 1),
-            //   ),
-            // );
+            Get.showSnackbar(
+              GetSnackBar(
+                backgroundColor: Theme.of(context).primaryColor,
+                borderColor: Theme.of(context).colorScheme.secondary,
+                title: "Send",
+                message: "Task sent successfully!",
+                duration: const Duration(seconds: 1),
+              ),
+            );
           },
           onTapCancel: () => setState(() => isPressed = false),
           child: AnimatedContainer(

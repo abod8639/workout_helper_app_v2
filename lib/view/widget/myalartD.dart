@@ -26,7 +26,6 @@ class _MyalartdState extends State<Myalartd> {
       content: RawKeyboardListener(
         focusNode: FocusNode(),
         onKey: (RawKeyEvent event) {
-          // Skip handling special keys like NumLock to avoid conflicts
           if (event.physicalKey == PhysicalKeyboardKey.numLock) {
             return;
           }

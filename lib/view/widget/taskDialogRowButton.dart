@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
 
 Builder taskDialogRowButton({
   required StateSetter setState,
@@ -13,6 +14,10 @@ Builder taskDialogRowButton({
 }) {
   return Builder(
     builder: (context) {
+          final HabitController controller = Get.put(HabitController());
+
+          final List habits = controller.db.todaysHabitList;
+
       return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

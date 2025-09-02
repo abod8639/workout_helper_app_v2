@@ -43,7 +43,7 @@ class CheckboxList extends StatelessWidget {
                 onEdit: (context) => editHabit(index, context),
                 onChanged: (value) => toggleHabit(value, index),
               ),
-            );
+            ); 
           },
         ),
       ),
