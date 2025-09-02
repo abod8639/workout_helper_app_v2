@@ -1,0 +1,26 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
+import 'package:workout_helper_app_v2/generated/l10n.dart';
+
+void deleteHabit(int index, BuildContext context) {
+  HabitController c = Get.put(HabitController());
+
+  if (c.db.getHabitByIndex(index) == null) return;
+
+  Get.defaultDialog(
+    buttonColor: Theme.of(context).colorScheme.secondary,
+    cancelTextColor: Theme.of(context).colorScheme.primary,
+    confirmTextColor: Theme.of(context).colorScheme.error,
+    title: S.current.DeleteHabit,
+    middleText: S.current.areyousureyouwanttothishabit,
+    textConfirm: S.current.DeleteHabit,
+    textCancel: S.current.Cancel,
+    onCancel: () => Get.back(),
+    onConfirm: () {
+      c.db.dbDeleteHabitByIndex(index);
+      c.update();
+      Get.back();
+    },
+  );
+}

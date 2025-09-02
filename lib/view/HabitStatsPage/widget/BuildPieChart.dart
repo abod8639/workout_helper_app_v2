@@ -1,0 +1,63 @@
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:workout_helper_app_v2/generated/l10n.dart';
+import 'package:workout_helper_app_v2/view/HabitStatsPage/data/HabitStats_data.dart';
+
+Widget BuildPieChart() {
+  final Map<String, dynamic> stats = calculateStats();
+
+  final int completedHabits = stats['completedHabits'];
+  final int totalHabits = stats['totalHabits'];
+  if (totalHabits <= 0) {
+    return Builder(
+      builder: (context) {
+        return SizedBox(
+          height: 330,
+          child: Center(child: Text(S.current.PieChartisEmpty)),
+        );
+      },
+    );
+  }
+
+  return Builder(
+    builder: (context) {
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: SizedBox(
+            height: 350,
+            child: PieChart(
+              PieChartData(
+                centerSpaceRadius: 40,
+                sections: [
+                  PieChartSectionData(
+                    value: completedHabits.toDouble(),
+                    title: S.current.Completed,
+                    color: Theme.of(context).primaryColor,
+                    radius: 100,
+                    titleStyle: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  PieChartSectionData(
+                    value: (totalHabits - completedHabits).toDouble(),
+                    title: S.current.Incomplete,
+                    color: Theme.of(context).colorScheme.error,
+                    radius: 100,
+                    titleStyle: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

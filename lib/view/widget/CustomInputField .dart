@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+
+class CustomInputField extends StatelessWidget {
+  final TextEditingController controller;
+  final String hintText;
+  final TextInputType keyboardType;
+  final Widget? prefixIcon;
+  final double? width;
+
+  const CustomInputField({
+    super.key,
+    required this.controller,
+    required this.hintText,
+    this.keyboardType = TextInputType.number,
+    this.prefixIcon,
+    this.width,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Container(
+        width: width,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(
+            color: Colors.blue, width: 2
+          )
+        ),
+        child: TextField(
+          controller: controller,
+          keyboardType: keyboardType,
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 16,
+            ),
+            hintText: hintText,
+            prefixIcon: prefixIcon != null
+                ? Padding(
+                    padding: const EdgeInsets.only(left: 16, right: 8),
+                    child: prefixIcon,
+                  ): null,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(11),
+              borderSide: BorderSide(color: Colors.blue, width: 2),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(11),
+              borderSide: BorderSide(color: Colors.blue, width: 2),
+            ),
+            fillColor: Colors.transparent,
+            filled: true,
+          ),
+        ),
+      ),
+    );
+  }
+}

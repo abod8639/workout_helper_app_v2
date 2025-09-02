@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
+import 'package:workout_helper_app_v2/view/HabitStatsPage/widget/BuildBarChart.dart';
+import 'package:workout_helper_app_v2/view/HabitStatsPage/widget/BuildPieChart.dart';
+import 'package:workout_helper_app_v2/view/HabitStatsPage/widget/temp_file.dart';
+
+Widget buildChartsSection(BuildContext context) {
+  return GetBuilder<HabitController>(
+    builder: (controller) {
+      return controller.isDesktop(context)
+          ? Row(
+            children: [
+              Expanded(child: BuildBarChart()),
+              const SizedBox(width: 10),
+              Expanded(child: BuildTrendChart()),
+              const SizedBox(width: 10),
+              Expanded(child: BuildPieChart()),
+            ],
+          )
+          : Column(
+            children: [
+              BuildBarChart(),
+              const SizedBox(height: 16),
+              BuildPieChart(),
+            ],
+          );
+    },
+  );
+}
