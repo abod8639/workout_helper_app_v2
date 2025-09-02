@@ -70,7 +70,7 @@ class _SettingsPageState extends State<SettingsPage>
             title: 'ESP32 IP Address',
             subtitle: 'Enter the IP address of your ESP32 device',
             icon: Icons.router,
-            iconColor: Colors.blue,
+            // iconColor: Colors.blue,
             child: IPInputField(),
           ),
             buildAnimatedSettingTile(
@@ -170,19 +170,20 @@ class _SettingsPageState extends State<SettingsPage>
     VoidCallback? onTap,
   }) {
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
+                  SizedBox(width: 10),
                   if (icon != null)
                     Container(
                       padding: const EdgeInsets.all(8),
