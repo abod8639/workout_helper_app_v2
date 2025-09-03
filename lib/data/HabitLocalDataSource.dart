@@ -1,9 +1,10 @@
 
 
+
+import 'package:hive/hive.dart';
 import 'package:workout_helper_app_v2/data/HabitStorage.dart';
 import 'package:workout_helper_app_v2/models/HAbit_Models.dart';
 import 'package:workout_helper_app_v2/models/date_time.dart';
-import 'package:hive/hive.dart';
 
 
 class HabitLocalDataSource {
@@ -71,7 +72,15 @@ class HabitLocalDataSource {
     _myBox.put(HabitStorage.lastSavedDateKey, date);
   }
 
+  DateTime? getLastSyncTime() {
+    final lastSyncStr = _myBox.get('last_sync');
+    if (lastSyncStr != null) {
+      return DateTime.parse(lastSyncStr);
+    }
+    return null;
+  }
 
-
-
+  Future<void> markLastSyncTime() async {
+    _myBox.put('last_sync', DateTime.now().toIso8601String());
+  }
 }

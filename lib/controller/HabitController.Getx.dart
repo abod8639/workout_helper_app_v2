@@ -3,11 +3,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:workout_helper_app_v2/data/HabitStorage.dart';
 import 'package:workout_helper_app_v2/data/habit_db.dart';
 import 'package:workout_helper_app_v2/functions/checkAndResetHabits.dart';
 import 'package:workout_helper_app_v2/models/date_time.dart';
-import 'package:hive/hive.dart';
 
 class HabitController extends GetxController {
   final Habitdb db = Habitdb();
@@ -163,13 +163,13 @@ class HabitController extends GetxController {
     super.onClose();
   }
 
-  bool isDesktop(BuildContext context)  =>
+  bool isDesktop(BuildContext context) =>
       MediaQuery.of(context).size.width >= 1000.0;
-  bool isTablet(BuildContext context)   =>
+  bool isTablet(BuildContext context) =>
       MediaQuery.of(context).size.width >= 600.0 &&
-      MediaQuery.of(context).size.width  < 1000.0;
-  bool isPhone(BuildContext context)    =>
-      MediaQuery.of(context).size.width  < 600.0;
+      MediaQuery.of(context).size.width < 1000.0;
+  bool isPhone(BuildContext context) =>
+      MediaQuery.of(context).size.width < 600.0;
 
   String getStartDay() {
     return myBox.get(HabitStorage.startDayKey, defaultValue: "");

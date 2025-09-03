@@ -1,11 +1,9 @@
 // habit_storage.dart
 import 'package:flutter/material.dart';
-import 'package:workout_helper_app_v2/generated/l10n.dart';
-import 'package:workout_helper_app_v2/models/ExerciseModel.dart';
-import 'package:workout_helper_app_v2/models/HAbit_Models.dart';
-import 'package:workout_helper_app_v2/models/TaskTime.dart';
-import 'package:workout_helper_app_v2/models/date_time.dart';
 import 'package:hive/hive.dart';
+import 'package:workout_helper_app_v2/generated/l10n.dart';
+import 'package:workout_helper_app_v2/models/HAbit_Models.dart';
+import 'package:workout_helper_app_v2/models/date_time.dart';
 
 /// Storage constants and helper methods for the Habit Tracker app
 class HabitStorage {
@@ -25,32 +23,17 @@ class HabitStorage {
 
   static List<HabitModel> defaultHabits = [
     HabitModel(
-      // exercise: ExerciseModel(
-      //   imageUrl: '',
-      //   title: '',
-      //   time: TaskTime(hour: 0, minute: 0),
-      // ),
       name: S.current.defaultHabits1,
       isCompleted: false,
       createdAt: DateTime.now(),
     ),
 
     HabitModel(
-      //   exercise: ExerciseModel(
-      //   imageUrl: '',
-      //   title: '',
-      //   time: TaskTime(hour: 0, minute: 0),
-      // ),
       name: S.current.defaultHabits2,
       isCompleted: false,
       createdAt: DateTime.now(),
     ),
     HabitModel(
-      //   exercise: ExerciseModel(
-      //   imageUrl: '',
-      //   title: '',
-      //   time: TaskTime(hour: 0, minute: 0),
-      // ),
       name: S.current.defaultHabits3,
       isCompleted: false,
       createdAt: DateTime.now(),

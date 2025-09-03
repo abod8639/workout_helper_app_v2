@@ -1,12 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:workout_helper_app_v2/data/HabitLocalDataSource.dart';
 import 'package:workout_helper_app_v2/data/HabitStorage.dart';
-import 'package:workout_helper_app_v2/models/ExerciseModel.dart';
 import 'package:workout_helper_app_v2/models/HAbit_Models.dart';
-import 'package:workout_helper_app_v2/models/TaskTime.dart';
 import 'package:workout_helper_app_v2/models/date_time.dart';
-import 'package:hive/hive.dart';
 
 
 
@@ -22,6 +20,12 @@ class Habitdb {
   Habitdb() {
     final myBox = Hive.box(HabitStorage.boxName);
     _localDataSource = HabitLocalDataSource(myBox);
+  }
+
+
+
+  DateTime? getLastSyncTime() {
+    return _localDataSource.getLastSyncTime();
   }
 
 
@@ -85,7 +89,7 @@ class Habitdb {
 
   // --- Business Logic ---
 
-  void habitCalculate() { 
+  void habitCalculate() {
     try {
       if (!_dataChanged) {
         debugPrint('📊 Using cached completion count');
@@ -192,7 +196,6 @@ class Habitdb {
   void dbAddHabit(String name) {
     _habits.add(
       HabitModel(
-        // exercise: 
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         name: name,
         isCompleted: false,
