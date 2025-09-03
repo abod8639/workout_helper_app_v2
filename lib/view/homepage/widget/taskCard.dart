@@ -27,95 +27,100 @@ class TaskCard extends StatefulWidget {
 
 class _TaskCardState extends State<TaskCard>
     with SingleTickerProviderStateMixin {
+    final controller = Get.find<ExerciseController>();
+
   bool isPressed = false;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      child: Material(
-        elevation: 8,
-        borderRadius: BorderRadius.circular(16),
-        child: GestureDetector(
-          onLongPress: () {
-            editTaskCard();
-          },
-          onTapDown: (_) => setState(() => isPressed = true),
-          onTapUp: (_) {
-            setState(() => isPressed = false);
-            widget.onTap?.call();
-            Get.showSnackbar(
-              GetSnackBar(
-                backgroundColor: Theme.of(context).primaryColor,
-                borderColor: Theme.of(context).colorScheme.secondary,
-                title: "Send",
-                message: "Task sent successfully!",
-                duration: const Duration(seconds: 1),
-              ),
-            );
-          },
-          onTapCancel: () => setState(() => isPressed = false),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            curve: Curves.easeInOut,
-            transform: Matrix4.identity()
-              ..scale(isPressed ? 0.98 : 1.0)
-              ..translate(0.0, isPressed ? 2.0 : 0.0),
-            child: Container(
-              height: 160,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: NetworkImage(
-                    widget.imageUrl! 
-                  ),
-                  fit: BoxFit.cover,
+    
+    return GetBuilder<ExerciseController>(
+      init: ExerciseController(),
+      builder: (controller) =>  Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        child: Material(
+          elevation: 8,
+          borderRadius: BorderRadius.circular(16),
+          child: GestureDetector(
+            onLongPress: () {
+              editTaskCard();
+            },
+            onTapDown: (_) => setState(() => isPressed = true),
+            onTapUp: (_) {
+              setState(() => isPressed = false);
+              widget.onTap?.call();
+              Get.showSnackbar(
+                GetSnackBar(
+                  backgroundColor: Theme.of(context).primaryColor,
+                  borderColor: Theme.of(context).colorScheme.secondary,
+                  title: "Send",
+                  message: "Task sent successfully!",
+                  duration: const Duration(seconds: 1),
                 ),
-                borderRadius: BorderRadius.circular(16),
-              ),
+              );
+            },
+            onTapCancel: () => setState(() => isPressed = false),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              curve: Curves.easeInOut,
+              transform:
+                  Matrix4.identity()
+                    ..scale(isPressed ? 0.98 : 1.0)
+                    ..translate(0.0, isPressed ? 2.0 : 0.0),
               child: Container(
+                height: 160,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
+                  image: DecorationImage(
+                    image: NetworkImage(widget.imageUrl!),
+                    fit: BoxFit.cover,
                   ),
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.title!,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.5,
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.title!,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.5,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.timer_outlined,
-                            color: Colors.white70,
-                            size: 18,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Training ${widget.duration}',
-                            style: const TextStyle(
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.timer_outlined,
                               color: Colors.white70,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
+                              size: 18,
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                            const SizedBox(width: 8),
+                            Text(
+                              'Training ${widget.duration}',
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -125,8 +130,9 @@ class _TaskCardState extends State<TaskCard>
       ),
     );
   }
-    
+
   void editTaskCard() {
+
     if (widget.exercise == null) {
       Get.snackbar(
         'Error',
@@ -177,6 +183,7 @@ class _TaskCardState extends State<TaskCard>
                   });
                 },
               ),
+
               ListTile(
                 leading: const Icon(Icons.delete, color: Colors.red),
                 title: const Text(
@@ -199,8 +206,8 @@ class _TaskCardState extends State<TaskCard>
                         TextButton(
                           onPressed: () {
                             try {
-                              final controller = Get.find<ExerciseController>();
                               controller.deleteExercise(widget.exercise!);
+                              controller.update();
                               Get.back();
                               Get.snackbar(
                                 'Success',
@@ -209,6 +216,7 @@ class _TaskCardState extends State<TaskCard>
                                 backgroundColor: Colors.green.withOpacity(0.1),
                                 duration: const Duration(seconds: 2),
                               );
+                              controller.update();
                             } catch (e) {
                               Get.snackbar(
                                 'Error',
@@ -228,7 +236,9 @@ class _TaskCardState extends State<TaskCard>
                   );
                 },
               ),
+
               const SizedBox(height: 8),
+
             ],
           ),
         ),
@@ -241,5 +251,4 @@ class _TaskCardState extends State<TaskCard>
       ),
     );
   }
-  }
-
+}

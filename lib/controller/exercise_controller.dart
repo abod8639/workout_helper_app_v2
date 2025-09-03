@@ -9,7 +9,8 @@ import 'package:workout_helper_app_v2/models/TaskTime.dart';
 
 
 class ExerciseController extends GetxController {
-  final exerciseBox = Hive.box<ExerciseModel>('exercises');
+  
+  final  exerciseBox = Hive.box<ExerciseModel>('exercises');
   // final c = Get.find<HabitController>();
 
   Future<void> addExercise({

@@ -36,7 +36,7 @@ class HabitStorage {
     ),
 
     HabitModel(
-            exercise: ExerciseModel(
+        exercise: ExerciseModel(
         imageUrl: '',
         title: '',
         time: TaskTime(hour: 0, minute: 0),
@@ -46,7 +46,7 @@ class HabitStorage {
       createdAt: DateTime.now(),
     ),
     HabitModel(
-            exercise: ExerciseModel(
+        exercise: ExerciseModel(
         imageUrl: '',
         title: '',
         time: TaskTime(hour: 0, minute: 0),

@@ -34,6 +34,7 @@ class HabitModel {
           map['completed_at'] != null
               ? DateTime.parse(map['completed_at'])
               : null,
+              
     );
   }
 
@@ -44,6 +45,13 @@ class HabitModel {
       'isCompleted': isCompleted,
       'created_at': createdAt.toIso8601String(),
       'completed_at': completedAt?.toIso8601String(),
+      'exercise': exercise != null
+          ? {
+              'imageUrl': exercise!.imageUrl,
+              'title': exercise!.title,
+              'time': exercise!.time,
+            }
+          : null,
     };
   }
 

@@ -6,7 +6,6 @@ import 'package:workout_helper_app_v2/models/TaskTime.dart';
 import 'package:workout_helper_app_v2/view/widget/ExerciseDialog.dart';
 import 'package:workout_helper_app_v2/view/widget/taskDialogRowButton.dart';
 
-
 class EditExerciseDialog extends StatefulWidget {
   final ExerciseModel exercise;
 
@@ -63,14 +62,15 @@ class _EditExerciseDialogState extends State<EditExerciseDialog> {
               minute:
                   int.tryParse(_minutesController.text) ??
                   widget.exercise.time.minute,
-              test: _testController.text.isNotEmpty
-                  ? _testController.text
-                  : widget.exercise.time.test,
+              test:
+                  _testController.text.isNotEmpty
+                      ? _testController.text
+                      : widget.exercise.time.test,
             );
 
             widget.exercise.save();
 
-            exerciseController.update();
+            // exerciseController.update();
 
             Get.back();
             Get.snackbar(
@@ -79,6 +79,7 @@ class _EditExerciseDialogState extends State<EditExerciseDialog> {
               snackPosition: SnackPosition.BOTTOM,
               duration: const Duration(seconds: 2),
             );
+            exerciseController.update();
           },
         ),
       ],

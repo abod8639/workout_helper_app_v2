@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
+import 'package:workout_helper_app_v2/data/habit_db.dart';
 import 'package:workout_helper_app_v2/functions/deleteHabit.dart';
 import 'package:workout_helper_app_v2/functions/editHabit.dart';
 import 'package:workout_helper_app_v2/functions/toggleHabit.dart';
@@ -13,16 +14,16 @@ class HabitList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final HabitController controller = Get.put(HabitController());
+    final  habits = Habitdb().todaysHabitList;
 
-    final List habits = controller.db.todaysHabitList;
+    // final List habits = controller.db.todaysHabitList;
 
     if (habits.isEmpty) {
       return SliverFillRemaining(hasScrollBody: false, child: Nohabitsyet());
     }
 
     return Obx(
-
-      () =>  SliverList(
+      () => SliverList(
         delegate: SliverChildBuilderDelegate(childCount: habits.length, (
           context,
           index,
@@ -37,16 +38,17 @@ class HabitList extends StatelessWidget {
                 child: Opacity(opacity: value, child: child),
               );
             },
-      
+
             child: MyTextTaile(
               habitName: habits[index][0],
               habitCompleted: habits[index][1],
               onTap: () => toggleHabit(!habits[index][1], index),
               onDelete: (context) => deleteHabit(index, context),
-              onEdit: (context) => editHabit(index, context,controller.habitTextController),
+              onEdit:
+                  (context) =>
+                      editHabit(index, context, controller.habitTextController),
               onChanged: (value) => toggleHabit(value, index),
             ),
-            
           );
         }),
       ),
