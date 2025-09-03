@@ -25,32 +25,32 @@ class HabitStorage {
 
   static List<HabitModel> defaultHabits = [
     HabitModel(
-      exercise: ExerciseModel(
-        imageUrl: '',
-        title: '',
-        time: TaskTime(hour: 0, minute: 0),
-      ),
+      // exercise: ExerciseModel(
+      //   imageUrl: '',
+      //   title: '',
+      //   time: TaskTime(hour: 0, minute: 0),
+      // ),
       name: S.current.defaultHabits1,
       isCompleted: false,
       createdAt: DateTime.now(),
     ),
 
     HabitModel(
-        exercise: ExerciseModel(
-        imageUrl: '',
-        title: '',
-        time: TaskTime(hour: 0, minute: 0),
-      ),
+      //   exercise: ExerciseModel(
+      //   imageUrl: '',
+      //   title: '',
+      //   time: TaskTime(hour: 0, minute: 0),
+      // ),
       name: S.current.defaultHabits2,
       isCompleted: false,
       createdAt: DateTime.now(),
     ),
     HabitModel(
-        exercise: ExerciseModel(
-        imageUrl: '',
-        title: '',
-        time: TaskTime(hour: 0, minute: 0),
-      ),
+      //   exercise: ExerciseModel(
+      //   imageUrl: '',
+      //   title: '',
+      //   time: TaskTime(hour: 0, minute: 0),
+      // ),
       name: S.current.defaultHabits3,
       isCompleted: false,
       createdAt: DateTime.now(),

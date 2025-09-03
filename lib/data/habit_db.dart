@@ -24,9 +24,7 @@ class Habitdb {
     _localDataSource = HabitLocalDataSource(myBox);
   }
 
-  DateTime? getLastSyncTime() {
-    return _localDataSource.getLastSyncTime();
-  }
+
 
   // --- Data Management ---
 
@@ -194,11 +192,7 @@ class Habitdb {
   void dbAddHabit(String name) {
     _habits.add(
       HabitModel(
-        exercise: ExerciseModel(
-          imageUrl: '',
-          title: '',
-          time: TaskTime(hour: 0, minute: 0),
-        ),
+        // exercise: 
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         name: name,
         isCompleted: false,

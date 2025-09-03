@@ -51,7 +51,7 @@ class _AddExerciseDialogState extends State<AddExerciseDialog> {
                 imageUrl: _imageUrlController.text,
                 time: TaskTime(hour: hours, minute: minutes, test: test),
               );
-              addHabit(context,_titleController);
+              // addHabit(context,_titleController);
               // c.db.dbAddHabit(_titleController.text);
               c.update();
               Get.back();

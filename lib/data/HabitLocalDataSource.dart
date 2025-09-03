@@ -71,15 +71,7 @@ class HabitLocalDataSource {
     _myBox.put(HabitStorage.lastSavedDateKey, date);
   }
 
-  DateTime? getLastSyncTime() {
-    final lastSyncStr = _myBox.get('last_sync');
-    if (lastSyncStr != null) {
-      return DateTime.parse(lastSyncStr);
-    }
-    return null;
-  }
 
-  Future<void> markLastSyncTime() async {
-    _myBox.put('last_sync', DateTime.now().toIso8601String());
-  }
+
+
 }
