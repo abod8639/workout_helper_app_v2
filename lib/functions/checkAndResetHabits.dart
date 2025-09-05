@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
-import 'package:workout_helper_app_v2/data/HabitStorage.dart';
 import 'package:workout_helper_app_v2/functions/HabitUtils.dart';
 import 'package:workout_helper_app_v2/functions/resetAllHabits.dart';
-import 'package:workout_helper_app_v2/models/date_time.dart';
 
 /// Check if habits need to be reset for a new day
 void checkAndResetHabits() {
@@ -20,7 +18,6 @@ void checkAndResetHabits() {
       final currentHistory = Map<String, Map<DateTime, bool>>.from(
         c.habitHistoryMap.value,
       );
-      final todayStr = convertDateTimeToString(normalizedDate);
 
       // Save each habit's current state to history
       for (var habit in habits) {
@@ -32,10 +29,6 @@ void checkAndResetHabits() {
           currentHistory[habitName] = {};
         }
         currentHistory[habitName]![normalizedDate] = isCompleted;
-
-        // Save to database
-        final String historyKey = "${habitName}_$todayStr";
-        c.myBox.put(historyKey, isCompleted);
       }
       c.habitHistoryMap.value = currentHistory;
 
@@ -43,7 +36,6 @@ void checkAndResetHabits() {
       c.incrementDayCount();
       resetAllHabits(c.db);
       c.lastResetDate.value = DateTime.now();
-      saveLastResetDate(c.myBox, c.lastResetDate.value!);
 
       // Make sure all habits start as not completed for the new day
       final newDate = DateTime.now();

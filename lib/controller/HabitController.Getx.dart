@@ -3,16 +3,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:hive/hive.dart';
 import 'package:workout_helper_app_v2/data/HabitStorage.dart';
 import 'package:workout_helper_app_v2/data/habit_db.dart';
+import 'package:workout_helper_app_v2/data/habit_sql_data_source.dart';
 import 'package:workout_helper_app_v2/functions/checkAndResetHabits.dart';
-import 'package:workout_helper_app_v2/models/date_time.dart';
 
 class HabitController extends GetxController {
   final Habitdb db = Habitdb();
   final TextEditingController habitTextController = TextEditingController();
-  late final Box myBox;
+  late final HabitSqlDataSource _sqlDataSource;
   Timer? _resetCheckTimer;
   RxInt dayCount = 1.obs;
   RxInt streak = 1.obs;
@@ -39,14 +38,14 @@ class HabitController extends GetxController {
       isLoading.value = true;
       errorMessage.value = '';
 
-      // Get the Hive box
-      myBox = Hive.box(HabitStorage.boxName);
+      // Initialize SQL data source
+      _sqlDataSource = HabitSqlDataSource();
 
       // Initialize the database and load data
-      await initializeBox(myBox, db);
+      await db.loadData();
 
       // Initialize reactive variables
-      _initializeReactiveState();
+      await _initializeReactiveState();
 
       // Check for habit reset
       _setupHabitResetChecking();
@@ -58,23 +57,22 @@ class HabitController extends GetxController {
       debugPrint('❌ Error initializing HabitController: $e');
 
       // Try to recover
-      _attemptRecovery();
+      await _attemptRecovery();
     } finally {
       isLoading.value = false;
     }
   }
 
   /// Initialize reactive state variables
-  void _initializeReactiveState() {
+  Future<void> _initializeReactiveState() async {
     // Load day count with a default value if not found
-    dayCount.value =
-        myBox.get(HabitStorage.dayCountKey) ?? HabitStorage.defaultDayCount;
+    dayCount.value = await _sqlDataSource.getDayCount();
 
     // Load last reset date
-    lastResetDate.value = getLastResetDate(myBox);
+    lastResetDate.value = await _sqlDataSource.getLastResetDate();
 
     // Load habit history
-    _loadHabitHistory();
+    await _loadHabitHistory();
   }
 
   /// Set up periodic checking for habit resets
@@ -93,15 +91,15 @@ class HabitController extends GetxController {
   }
 
   /// Attempt recovery from initialization errors
-  void _attemptRecovery() {
+  Future<void> _attemptRecovery() async {
     try {
       // Attempt to initialize with default values
       dayCount.value = HabitStorage.defaultDayCount;
       lastResetDate.value = DateTime.now();
-      saveLastResetDate(myBox, lastResetDate.value!);
+      await _sqlDataSource.setLastResetDate(lastResetDate.value!);
 
       // Create default data
-      db.createDefaultData();
+      await db.createDefaultData();
 
       // Set up checking
       _setupHabitResetChecking();
@@ -114,37 +112,20 @@ class HabitController extends GetxController {
     }
   }
 
-  void incrementDayCount() {
+  Future<void> incrementDayCount() async {
     dayCount.value++;
-    myBox.put(HabitStorage.dayCountKey, dayCount.value);
+    await _sqlDataSource.setDayCount(dayCount.value);
   }
 
   /// Load habit history from storage
-  void _loadHabitHistory() {
+  Future<void> _loadHabitHistory() async {
     try {
       final Map<String, Map<DateTime, bool>> history = {};
       final habits = db.todaysHabitList;
-      final startDate = createDateTimeObject(getStartDay());
-      final today = DateTime.now();
 
       for (var habit in habits) {
         final String habitName = habit[0];
-        final Map<DateTime, bool> habitData = {};
-
-        for (
-          var date = startDate;
-          date.isBefore(today) || date.isAtSameMomentAs(today);
-          date = date.add(const Duration(days: 1))
-        ) {
-          final normalizedDate = DateTime(date.year, date.month, date.day);
-          final String formattedDate = convertDateTimeToString(normalizedDate);
-          final String historyKey = "${habitName}_$formattedDate";
-          final bool? completed = myBox.get(historyKey);
-          if (completed != null) {
-            habitData[normalizedDate] = completed;
-          }
-        }
-
+        final Map<DateTime, bool> habitData = await _sqlDataSource.getHabitCompletionHistory(habitName);
         history[habitName] = habitData;
       }
 
@@ -171,7 +152,7 @@ class HabitController extends GetxController {
   bool isPhone(BuildContext context) =>
       MediaQuery.of(context).size.width < 600.0;
 
-  String getStartDay() {
-    return myBox.get(HabitStorage.startDayKey, defaultValue: "");
+  Future<String> getStartDay() async {
+    return await _sqlDataSource.getStartDate();
   }
 }

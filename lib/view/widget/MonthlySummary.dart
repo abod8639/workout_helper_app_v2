@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_heatmap_calendar/flutter_heatmap_calendar.dart';
 import 'package:get/get.dart';
 import 'package:workout_helper_app_v2/controller/HabitController.Getx.dart';
-import 'package:workout_helper_app_v2/models/date_time.dart';
 
 class MonthlySummary extends StatefulWidget {
   final Map<DateTime, int> datasets;
@@ -45,12 +44,10 @@ class _MonthlySummaryState extends State<MonthlySummary>
 
   @override
   Widget build(BuildContext context) {
-    DateTime startDateTime;
-    try {
-      startDateTime = createDateTimeObject(habitController.getStartDay());
-    } catch (e) {
-      startDateTime = DateTime.now().subtract(const Duration(days: 30));
-    }
+    // Use a default start date for now - this will be updated when the controller loads
+    final DateTime startDateTime = DateTime.now().subtract(
+      const Duration(days: 30),
+    );
 
     final themeColors = Theme.of(context).colorScheme;
     final primaryColor = themeColors.primary;
@@ -65,7 +62,7 @@ class _MonthlySummaryState extends State<MonthlySummary>
       7: primaryColor.withOpacity(0.7),
       8: primaryColor.withOpacity(0.8),
       9: primaryColor.withOpacity(0.9),
-     10: primaryColor.withOpacity(1.0),
+      10: primaryColor.withOpacity(1.0),
     };
 
     // Removed unused and erroneous MediaQuerysize function.

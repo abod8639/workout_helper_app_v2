@@ -67,7 +67,7 @@ class Tablet extends StatelessWidget {
                           duration: const Duration(milliseconds: 300),
                           child: SingleChildScrollView(
                             reverse: true,
-                            key: ValueKey<String>(controller.getStartDay()),
+                            key: ValueKey<String>('start_day'),
                             scrollDirection: Axis.horizontal,
                             child: MonthlySummary(
                               datasets: controller.db.heatmapDateSet,

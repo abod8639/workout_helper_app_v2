@@ -1,15 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
-import 'package:workout_helper_app_v2/data/HabitLocalDataSource.dart';
 import 'package:workout_helper_app_v2/data/HabitStorage.dart';
+import 'package:workout_helper_app_v2/data/habit_sql_data_source.dart';
 import 'package:workout_helper_app_v2/models/HAbit_Models.dart';
 import 'package:workout_helper_app_v2/models/date_time.dart';
 
-
-
 class Habitdb {
-  late final HabitLocalDataSource _localDataSource;
+  late final HabitSqlDataSource _localDataSource;
 
   List<HabitModel> _habits = [];
   Map<DateTime, int> heatmapDateSet = {};
@@ -18,25 +15,20 @@ class Habitdb {
   bool _dataChanged = false;
 
   Habitdb() {
-    final myBox = Hive.box(HabitStorage.boxName);
-    _localDataSource = HabitLocalDataSource(myBox);
+    _localDataSource = HabitSqlDataSource();
   }
 
-
-
-  DateTime? getLastSyncTime() {
-    return _localDataSource.getLastSyncTime();
+  Future<DateTime?> getLastSyncTime() async {
+    return await _localDataSource.getLastSyncTime();
   }
-
-
 
   // --- Data Management ---
 
-  void updateData() async {
+  Future<void> updateData() async {
     try {
-      _localDataSource.saveHabits(_habits);
-      habitCalculate();
-      loadHeatmap();
+      await _localDataSource.saveHabits(_habits);
+      await habitCalculate();
+      await loadHeatmap();
       _dataChanged = false;
     } catch (e) {
       debugPrint('❌ Error updating habit data: $e');
@@ -52,29 +44,29 @@ class Habitdb {
     _updateCache();
   }
 
-  void createDefaultData() {
+  Future<void> createDefaultData() async {
     try {
       debugPrint('🆕 Creating default habit data');
       _habits = HabitStorage.defaultHabits;
-      _localDataSource.setStartDate();
-      updateData();
+      await _localDataSource.setStartDate();
+      await updateData();
       debugPrint('✅ Default data created successfully');
     } catch (e) {
       debugPrint('❌ Error creating default data: $e');
     }
   }
 
-  void loadData() {
+  Future<void> loadData() async {
     try {
       debugPrint('📥 Loading habit data');
-      _habits = _localDataSource.loadHabits();
+      _habits = await _localDataSource.loadHabits();
       if (_habits.isNotEmpty) {
         debugPrint('📋 Loaded ${_habits.length} habits');
       } else {
         debugPrint('⚠️ No habit data found, using empty list');
       }
       _updateCache();
-      loadHeatmap();
+      await loadHeatmap();
     } catch (e) {
       debugPrint('❌ Error loading habit data: $e');
       _habits = [];
@@ -89,7 +81,7 @@ class Habitdb {
 
   // --- Business Logic ---
 
-  void habitCalculate() {
+  Future<void> habitCalculate() async {
     try {
       if (!_dataChanged) {
         debugPrint('📊 Using cached completion count');
@@ -101,7 +93,10 @@ class Habitdb {
           _habits.isEmpty ? 0.0 : _completedCount / _habits.length;
       String rateString = completionRate.toStringAsFixed(1);
 
-      _localDataSource.saveHabitStrength(todaysDateFormatted(), rateString);
+      await _localDataSource.saveHabitStrength(
+        todaysDateFormatted(),
+        rateString,
+      );
       debugPrint('📊 Habit completion rate: $rateString');
     } catch (e) {
       debugPrint('❌ Error calculating habit completion: $e');
@@ -111,29 +106,39 @@ class Habitdb {
   List<Map<String, dynamic>> getIncompleteHabits() {
     return _habits
         .where((habit) => !habit.isCompleted)
-        .map((habit) =>
-            {"id": habit.id, "name": habit.name, "completed": habit.isCompleted})
+        .map(
+          (habit) => {
+            "id": habit.id,
+            "name": habit.name,
+            "completed": habit.isCompleted,
+          },
+        )
         .toList();
   }
 
   List<Map<String, dynamic>> getCompletedHabits() {
     return _habits
         .where((habit) => habit.isCompleted)
-        .map((habit) =>
-            {"id": habit.id, "name": habit.name, "completed": habit.isCompleted})
+        .map(
+          (habit) => {
+            "id": habit.id,
+            "name": habit.name,
+            "completed": habit.isCompleted,
+          },
+        )
         .toList();
   }
 
-  void loadHeatmap() {
+  Future<void> loadHeatmap() async {
     try {
-      String startDateStr = _localDataSource.getStartDate();
+      String startDateStr = await _localDataSource.getStartDate();
       DateTime startDate;
       try {
         startDate = createDateTimeObject(startDateStr);
       } catch (e) {
         debugPrint('⚠️ Error parsing start date: $e');
         startDateStr = todaysDateFormatted();
-        _localDataSource.updateStartDate(startDateStr);
+        await _localDataSource.updateStartDate(startDateStr);
         startDate = DateTime.now();
       }
 
@@ -141,13 +146,13 @@ class Habitdb {
       // if (daysInBetween < 0 || daysInBetween > 366) {
       //   debugPrint('⚠️ Invalid days between: $daysInBetween, resetting to today');
       //   startDateStr = todaysDateFormatted();
-      //   _localDataSource.updateStartDate(startDateStr);
+      //   await _localDataSource.updateStartDate(startDateStr);
       //   daysInBetween = 0;
       // }
 
       heatmapDateSet = {};
 
-      String lastSavedDate = _localDataSource.getLastSavedDate();
+      String lastSavedDate = await _localDataSource.getLastSavedDate();
       String todayDate = todaysDateFormatted();
 
       if (lastSavedDate != todayDate) {
@@ -156,14 +161,16 @@ class Habitdb {
           habit.isCompleted = false;
         }
         _updateCache();
-        _localDataSource.setLastSavedDate(todayDate);
+        await _localDataSource.setLastSavedDate(todayDate);
       }
 
       for (int i = 0; i < daysInBetween + 1; i++) {
         DateTime currentDate = startDate.add(Duration(days: i));
         String yyyymmdd = convertDateTimeToString(currentDate);
 
-        String? habitStrength = _localDataSource.getHabitStrength(yyyymmdd);
+        String? habitStrength = await _localDataSource.getHabitStrength(
+          yyyymmdd,
+        );
         double strength = 0.0;
         try {
           strength = double.parse(habitStrength ?? "00000000");
@@ -193,46 +200,50 @@ class Habitdb {
     return null;
   }
 
-  void dbAddHabit(String name) {
-    _habits.add(
-      HabitModel(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
-        name: name,
-        isCompleted: false,
-        createdAt: DateTime.now(),
-      ),
+  Future<void> dbAddHabit(String name) async {
+    final newHabit = HabitModel(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      name: name,
+      isCompleted: false,
+      createdAt: DateTime.now(),
     );
+
+    _habits.add(newHabit);
+    await _localDataSource.addHabit(newHabit);
     _dataChanged = true;
-    updateData();
+    await updateData();
   }
 
-  void dbEditHabitByIndex(int index, String newName) {
+  Future<void> dbEditHabitByIndex(int index, String newName) async {
     if (index >= 0 && index < _habits.length) {
       _habits[index].name = newName;
+      await _localDataSource.updateHabit(_habits[index]);
       _dataChanged = true;
-      updateData();
+      await updateData();
     }
   }
 
-  void dbDeleteHabitByIndex(int index) {
+  Future<void> dbDeleteHabitByIndex(int index) async {
     if (index >= 0 && index < _habits.length) {
+      final habitToDelete = _habits[index];
       _habits.removeAt(index);
+      await _localDataSource.deleteHabit(habitToDelete.id);
       _dataChanged = true;
-      updateData();
+      await updateData();
     }
   }
 
-  void dbToggleHabitByIndex(int index, bool value) {
+  Future<void> dbToggleHabitByIndex(int index, bool value) async {
     if (index >= 0 && index < _habits.length) {
       final habit = _habits[index];
       habit.isCompleted = value;
       habit.completedAt = value ? DateTime.now() : null;
 
-      _localDataSource.saveHabitCompletionHistory(habit.name, value);
+      await _localDataSource.saveHabitCompletionHistory(habit.name, value);
+      await _localDataSource.updateHabit(habit);
 
       _dataChanged = true;
-      updateData();
+      await updateData();
     }
   }
-
 }

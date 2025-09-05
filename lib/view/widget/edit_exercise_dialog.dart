@@ -53,7 +53,8 @@ class _EditExerciseDialogState extends State<EditExerciseDialog> {
           testStringController: _testController,
           imageUrlController: _imageUrlController,
           onPressed: () async {
-            widget.exercise.title = _titleController.text;
+            // Update the exercise object
+            widget.exercise.updateTitle(_titleController.text);
             widget.exercise.imageUrl = _imageUrlController.text;
             widget.exercise.time = TaskTime(
               hour:
@@ -68,9 +69,8 @@ class _EditExerciseDialogState extends State<EditExerciseDialog> {
                       : widget.exercise.time.test,
             );
 
-            widget.exercise.save();
-
-            // exerciseController.update();
+            // Save using the controller
+            await exerciseController.updateExercise(widget.exercise);
 
             Get.back();
             Get.snackbar(
@@ -79,7 +79,6 @@ class _EditExerciseDialogState extends State<EditExerciseDialog> {
               snackPosition: SnackPosition.BOTTOM,
               duration: const Duration(seconds: 2),
             );
-            exerciseController.update();
           },
         ),
       ],
